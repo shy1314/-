@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>上天入地 - MVP任务树与游戏方案</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --ink: #232323;
+      --muted: #64635f;
+      --line: #d8d1c3;
+      --panel: #fffdf7;
+      --panel-2: #ece6d8;
+      --earth: #8b5e34;
+      --sky: #2f78a0;
+      --green: #46745b;
+      --red: #a84b43;
+      --gold: #b9892f;
+      --shadow: 0 18px 40px rgba(36, 29, 20, 0.11);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(47, 120, 160, 0.15), transparent 28rem),
+        radial-gradient(circle at 85% 10%, rgba(70, 116, 91, 0.13), transparent 30rem),
+        linear-gradient(180deg, #f4f1e9 0%, var(--bg) 48%, #efe7d7 100%);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", Arial, sans-serif;
+      line-height: 1.55;
+    }
+
+    .page {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 34px 24px 48px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.6fr);
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 26px;
+    }
+
+    .hero {
+      min-height: 270px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background:
+        linear-gradient(180deg, rgba(47, 120, 160, 0.92) 0 36%, rgba(245, 241, 231, 0.92) 36% 62%, rgba(91, 65, 40, 0.96) 62% 100%),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0 2px, transparent 2px 14px);
+      box-shadow: var(--shadow);
+      padding: 30px;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 31% 0;
+      height: 30px;
+      background:
+        linear-gradient(135deg, transparent 0 18px, rgba(70, 116, 91, 0.92) 18px 32px, transparent 32px),
+        linear-gradient(225deg, transparent 0 18px, rgba(70, 116, 91, 0.92) 18px 32px, transparent 32px);
+      background-size: 64px 30px;
+      opacity: 0.88;
+    }
+
+    .hero::after {
+      inset: auto 0 18% 0;
+      height: 54px;
+      background:
+        linear-gradient(90deg, transparent 0 8%, rgba(35, 35, 35, 0.16) 8% 10%, transparent 10% 22%, rgba(35, 35, 35, 0.16) 22% 24%, transparent 24%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.09) 0 2px, transparent 2px 32px);
+      opacity: 0.75;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      max-width: 760px;
+      color: #fffdf7;
+      font-size: clamp(38px, 7vw, 82px);
+      line-height: 0.96;
+      font-weight: 900;
+      letter-spacing: 0;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.24);
+    }
+
+    .subtitle {
+      position: relative;
+      z-index: 1;
+      width: min(680px, 92%);
+      margin: 18px 0 0;
+      color: #fffdf7;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .brief {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .brief h2,
+    section h2 {
+      margin: 0 0 14px;
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    .brief dl {
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .brief dt {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .brief dd {
+      margin: 3px 0 0;
+      font-weight: 700;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    section {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 253, 247, 0.88);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .stack {
+      display: grid;
+      gap: 24px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 0;
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #f8f4ea;
+      color: #373532;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .core-loop {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: step;
+    }
+
+    .core-loop li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbf8f0;
+    }
+
+    .core-loop li::before {
+      content: counter(step);
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--sky);
+      color: white;
+      font-weight: 900;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .feature {
+      border-left: 5px solid var(--green);
+      background: #f8f4ea;
+      border-radius: 6px;
+      padding: 13px 14px;
+    }
+
+    .feature:nth-child(2) {
+      border-color: var(--earth);
+    }
+
+    .feature:nth-child(3) {
+      border-color: var(--sky);
+    }
+
+    .feature:nth-child(4) {
+      border-color: var(--gold);
+    }
+
+    .feature h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+
+    .feature p,
+    .task p,
+    .note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .tree {
+      display: grid;
+      gap: 16px;
+    }
+
+    .phase {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbf8f0;
+      overflow: hidden;
+    }
+
+    .phase-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--line);
+      font-weight: 900;
+    }
+
+    .phase-title span:last-child {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tasks {
+      margin: 0;
+      padding: 12px 16px 16px 34px;
+    }
+
+    .task {
+      margin: 10px 0;
+      padding-left: 4px;
+    }
+
+    .task strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .checklist {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .checklist li {
+      margin: 8px 0;
+    }
+
+    .tag {
+      display: inline-block;
+      min-width: 58px;
+      margin-right: 8px;
+      border-radius: 999px;
+      padding: 2px 8px;
+      color: white;
+      font-size: 12px;
+      font-weight: 900;
+      text-align: center;
+      vertical-align: 1px;
+    }
+
+    .tag.must {
+      background: var(--red);
+    }
+
+    .tag.core {
+      background: var(--sky);
+    }
+
+    .tag.polish {
+      background: var(--green);
+    }
+
+    .milestone {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .milestone div {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f8f4ea;
+      padding: 12px;
+      min-height: 96px;
+    }
+
+    .milestone strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    footer {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 920px) {
+      header,
+      main {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-grid,
+      .milestone {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        padding: 18px 14px 30px;
+      }
+
+      .hero {
+        min-height: 245px;
+        padding: 22px;
+      }
+
+      section,
+      .brief {
+        padding: 18px;
+      }
+
+      .phase-title {
+        display: grid;
+      }
+
+      .phase-title span:last-child {
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="hero">
+        <h1>上天入地</h1>
+        <p class="subtitle">一款围绕“垂直探索、资源循环、基地成长”的轻量动作冒险 MVP 方案。</p>
+      </div>
+
+      <aside class="brief" aria-label="项目摘要">
+        <h2>项目定位</h2>
+        <dl>
+          <div>
+            <dt>类型</dt>
+            <dd>2D 竖向探索 / 动作采集 / 基地升级</dd>
+          </div>
+          <div>
+            <dt>MVP目标</dt>
+            <dd>验证“上天与入地切换探索”的核心乐趣</dd>
+          </div>
+          <div>
+            <dt>单局时长</dt>
+            <dd>8-15 分钟</dd>
+          </div>
+          <div>
+            <dt>交付形态</dt>
+            <dd>可游玩 Demo + 任务树 + 可扩展数据结构</dd>
+          </div>
+        </dl>
+      </aside>
+    </header>
+
+    <main>
+      <div class="stack">
+        <section>
+          <h2>游戏方案</h2>
+          <p class="note">玩家从地表基地出发，向上获取稀有能量，向下采集矿物与遗迹材料。两条探索线相互制约：天空需要燃料与抗风能力，地下需要照明与抗压能力，资源最终回流到基地升级。</p>
+          <div class="pill-row">
+            <span class="pill">竖向地图</span>
+            <span class="pill">双方向探索</span>
+            <span class="pill">装备升级</span>
+            <span class="pill">风险撤离</span>
+            <span class="pill">基地成长</span>
+          </div>
+        </section>
+
+        <section>
+          <h2>核心循环</h2>
+          <ol class="core-loop">
+            <li><strong>选择方向</strong>在基地决定上天或入地，并配置燃料、照明、工具。</li>
+            <li><strong>探索采集</strong>通过移动、跳跃、挖掘、躲避危险取得资源。</li>
+            <li><strong>风险决策</strong>继续深入获取高价值奖励，或及时撤回避免掉落损失。</li>
+            <li><strong>基地升级</strong>解锁更高高度/深度、工具效率和新的区域事件。</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>MVP功能边界</h2>
+          <div class="feature-grid">
+            <article class="feature">
+              <h3>玩家控制</h3>
+              <p>移动、跳跃、短冲、采集/挖掘、交互，手感优先于复杂招式。</p>
+            </article>
+            <article class="feature">
+              <h3>两层地图</h3>
+              <p>天空与地下各 1 个可重复游玩的竖向关卡，先用规则生成或手工拼块。</p>
+            </article>
+            <article class="feature">
+              <h3>资源升级</h3>
+              <p>至少 4 种资源、6 个升级项，形成“本局收益 -> 永久能力”的闭环。</p>
+            </article>
+            <article class="feature">
+              <h3>失败与撤离</h3>
+              <p>生命、燃料/氧气/照明任一耗尽触发失败；撤离点保留主要收益。</p>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section>
+          <h2>MVP任务树</h2>
+          <div class="tree">
+            <article class="phase">
+              <div class="phase-title">
+                <span>0. 立项与原型确认</span>
+                <span>1-2 天</span>
+              </div>
+              <ol class="tasks">
+                <li class="task"><strong><span class="tag must">必做</span>核心体验定义</strong><p>明确 3 个体验关键词：竖向移动、风险撤离、资源升级。</p></li>
+                <li class="task"><strong><span class="tag must">必做</span>输入与摄像机原型</strong><p>验证移动、跳跃、镜头跟随和纵向空间可读性。</p></li>
+                <li class="task"><strong><span class="tag core">核心</span>资源表草案</strong><p>定义天空能量、矿石、遗物、通用货币的来源和用途。</p></li>
+              </ol>
+            </article>
+
+            <article class="phase">
+              <div class="phase-title">
+                <span>1. 可游玩垂直探索</span>
+                <span>3-5 天</span>
+              </div>
+              <ol class="tasks">
+                <li class="task"><strong><span class="tag must">必做</span>玩家控制器</strong><p>移动、跳跃、短冲、受击、死亡与重生。</p></li>
+                <li class="task"><strong><span class="tag must">必做</span>天空关卡</strong><p>上升平台、风区、能量采集点、返回点。</p></li>
+                <li class="task"><strong><span class="tag must">必做</span>地下关卡</strong><p>可挖掘矿块、落石/陷阱、照明半径、返回点。</p></li>
+                <li class="task"><strong><span class="tag core">核心</span>探索限制</strong><p>天空用燃料，地下用照明/氧气，限制持续探索时间。</p></li>
+              </ol>
+            </article>
+
+            <article class="phase">
+              <div class="phase-title">
+                <span>2. 经济与成长闭环</span>
+                <span>3-4 天</span>
+              </div>
+              <ol class="tasks">
+                <li class="task"><strong><span class="tag must">必做</span>资源结算</strong><p>撤离保留资源，死亡损失部分资源，结算界面展示本局收益。</p></li>
+                <li class="task"><strong><span class="tag must">必做</span>基地升级</strong><p>升级燃料上限、照明上限、采集效率、生命值、背包容量、扫描范围。</p></li>
+                <li class="task"><strong><span class="tag core">核心</span>解锁深度/高度</strong><p>升级后允许进入更高天空层或更深地下层。</p></li>
+              </ol>
+            </article>
+
+            <article class="phase">
+              <div class="phase-title">
+                <span>3. 反馈、UI与可交付</span>
+                <span>2-3 天</span>
+              </div>
+              <ol class="tasks">
+                <li class="task"><strong><span class="tag must">必做</span>HUD</strong><p>生命、燃料/照明、背包、当前深度/高度、撤离提示。</p></li>
+                <li class="task"><strong><span class="tag must">必做</span>基础音效与特效</strong><p>采集、受击、升级、资源获取、危险预警。</p></li>
+                <li class="task"><strong><span class="tag polish">打磨</span>新手引导</strong><p>用 3-5 个目标提示引导完成第一次上天、入地和升级。</p></li>
+                <li class="task"><strong><span class="tag polish">打磨</span>打包与说明</strong><p>输出可运行版本、操作说明、已知问题和后续路线。</p></li>
+              </ol>
+            </article>
+          </div>
+        </section>
+
+        <section>
+          <h2>验收标准</h2>
+          <ul class="checklist">
+            <li>玩家能在 30 秒内理解“从基地出发，选择上天或入地”。</li>
+            <li>天空与地下都能完成一次完整探索、撤离、结算、升级。</li>
+            <li>至少有 2 个升级会明显改变下一局探索距离或收益效率。</li>
+            <li>失败条件清楚，失败后玩家知道损失了什么、下次如何变强。</li>
+            <li>Demo 连续游玩 15 分钟不出现阻断流程的严重 bug。</li>
+          </ul>
+          <div class="milestone">
+            <div>
+              <strong>第 1 个里程碑</strong>
+              <p class="note">可移动、可上升/下潜、可采集，核心手感成立。</p>
+            </div>
+            <div>
+              <strong>第 2 个里程碑</strong>
+              <p class="note">资源结算和基地升级打通，形成重复游玩理由。</p>
+            </div>
+            <div>
+              <strong>第 3 个里程碑</strong>
+              <p class="note">UI、反馈、引导、打包完成，可交给外部玩家试玩。</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>版本：MVP 0.1 · 建议先验证核心循环，再扩展剧情、Boss、装备词条与程序化地图。</footer>
+  </div>
+</body>
+</html>

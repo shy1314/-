@@ -1,0 +1,461 @@
+[
+  {
+    "name": "rocket_drill_state_01",
+    "file": "extracted_game_assets/rocket_launch_refs/sprites/rocket_drill_state_01.png",
+    "source": "launch_screen_1.jpg",
+    "source_bbox_xyxy": [
+      250,
+      96,
+      326,
+      239
+    ],
+    "size": [
+      76,
+      143
+    ],
+    "mode": "sky",
+    "role": "rocket nose/drill flying state, no flame"
+  },
+  {
+    "name": "rocket_body_state_02",
+    "file": "extracted_game_assets/rocket_launch_refs/sprites/rocket_body_state_02.png",
+    "source": "launch_screen_2.jpg",
+    "source_bbox_xyxy": [
+      247,
+      168,
+      337,
+      371
+    ],
+    "size": [
+      90,
+      203
+    ],
+    "mode": "sky",
+    "role": "rocket with fins and nozzle, partly occluded by hit bird"
+  },
+  {
+    "name": "launch_beam_white",
+    "file": "extracted_game_assets/rocket_launch_refs/sprites/launch_beam_white.png",
+    "source": "launch_screen_1.jpg",
+    "source_bbox_xyxy": [
+      250,
+      219,
+      320,
+      735
+    ],
+    "size": [
+      70,
+      484
+    ],
+    "mode": "sky",
+    "role": "white launch trail/effect"
+  },
+  {
+    "name": "boost_flame_cyan",
+    "file": "extracted_game_assets/rocket_launch_refs/sprites/boost_flame_cyan.png",
+    "source": "launch_screen_2.jpg",
+    "source_bbox_xyxy": [
+      250,
+      348,
+      337,
+      739
+    ],
+    "size": [
+      87,
+      377
+    ],
+    "mode": "sky",
+    "role": "cyan boost flame/trail effect"
+  },
+  {
+    "name": "launcher_base_large",
+    "file": "extracted_game_assets/rocket_launch_refs/sprites/launcher_base_large.png",
+    "source": "launch_screen_1.jpg",
+    "source_bbox_xyxy": [
+      109,
+      758,
+      466,
+      923
+    ],
+    "size": [
+      357,
+      165
+    ],
+    "mode": "sky",
+    "role": "full launch pad and platform"
+  },
+  {
+    "name": "launcher_cannon_small",
+    "file": "extracted_game_assets/rocket_launch_refs/sprites/launcher_cannon_small.png",
+    "source": "launch_screen_2.jpg",
+    "source_bbox_xyxy": [
+      224,
+      832,
+      351,
+      933
+    ],
+    "size": [
+      121,
+      101
+    ],
+    "mode": "sky",
+    "role": "small launcher/cannon top"
+  },
+  {
+    "name": "bird_blue_left_01",
+    "file": "extracted_game_assets/rocket_launch_refs/sprites/bird_blue_left_01.png",
+    "source": "launch_screen_1.jpg",
+    "source_bbox_xyxy": [
+      99,
+      354,
+      161,
+      397
+    ],
+    "size": [
+      62,
+      41
+    ],
+    "mode": "sky",
+    "role": "bird obstacle/frame"
+  },
+  {
+    "name": "bird_white_left_01",
+    "file": "extracted_game_assets/rocket_launch_refs/sprites/bird_white_left_01.png",
+    "source": "launch_screen_1.jpg",
+    "source_bbox_xyxy": [
+      150,
+      402,
+      222,
+      449
+    ],
+    "size": [
+      72,
+      41
+    ],
+    "mode": "sky",
+    "role": "bird obstacle/frame"
+  },
+  {
+    "name": "bird_blue_right_01",
+    "file": "extracted_game_assets/rocket_launch_refs/sprites/bird_blue_right_01.png",
+    "source": "launch_screen_1.jpg",
+    "source_bbox_xyxy": [
+      394,
+      277,
+      456,
+      323
+    ],
+    "size": [
+      62,
+      33
+    ],
+    "mode": "sky",
+    "role": "bird obstacle/frame"
+  },
+  {
+    "name": "bird_blue_right_02",
+    "file": "extracted_game_assets/rocket_launch_refs/sprites/bird_blue_right_02.png",
+    "source": "launch_screen_1.jpg",
+    "source_bbox_xyxy": [
+      409,
+      584,
+      479,
+      629
+    ],
+    "size": [
+      70,
+      34
+    ],
+    "mode": "sky",
+    "role": "bird obstacle/frame"
+  },
+  {
+    "name": "bird_hit_with_impact",
+    "file": "extracted_game_assets/rocket_launch_refs/sprites/bird_hit_with_impact.png",
+    "source": "launch_screen_1.jpg",
+    "source_bbox_xyxy": [
+      265,
+      410,
+      365,
+      537
+    ],
+    "size": [
+      100,
+      127
+    ],
+    "mode": "sky",
+    "role": "bird hit impact reference"
+  },
+  {
+    "name": "bird_blue_left_02",
+    "file": "extracted_game_assets/rocket_launch_refs/sprites/bird_blue_left_02.png",
+    "source": "launch_screen_2.jpg",
+    "source_bbox_xyxy": [
+      127,
+      479,
+      179,
+      526
+    ],
+    "size": [
+      22,
+      36
+    ],
+    "mode": "sky",
+    "role": "bird obstacle/frame, cropped to avoid baked speed lines"
+  },
+  {
+    "name": "bird_tan_left_01",
+    "file": "extracted_game_assets/rocket_launch_refs/sprites/bird_tan_left_01.png",
+    "source": "launch_screen_2.jpg",
+    "source_bbox_xyxy": [
+      48,
+      605,
+      104,
+      650
+    ],
+    "size": [
+      45,
+      41
+    ],
+    "mode": "sky",
+    "role": "bird obstacle/frame"
+  },
+  {
+    "name": "bird_tan_right_01",
+    "file": "extracted_game_assets/rocket_launch_refs/sprites/bird_tan_right_01.png",
+    "source": "launch_screen_2.jpg",
+    "source_bbox_xyxy": [
+      407,
+      388,
+      451,
+      415
+    ],
+    "size": [
+      35,
+      26
+    ],
+    "mode": "sky",
+    "role": "small bird obstacle/frame"
+  },
+  {
+    "name": "bird_hit_close",
+    "file": "extracted_game_assets/rocket_launch_refs/sprites/bird_hit_close.png",
+    "source": "launch_screen_2.jpg",
+    "source_bbox_xyxy": [
+      304,
+      269,
+      344,
+      342
+    ],
+    "size": [
+      40,
+      73
+    ],
+    "mode": "sky",
+    "role": "bird hit/contact reference, partly occluded by rocket/text"
+  },
+  {
+    "name": "cloud_top_right_01",
+    "file": "extracted_game_assets/rocket_launch_refs/sprites/cloud_top_right_01.png",
+    "source": "launch_screen_1.jpg",
+    "source_bbox_xyxy": [
+      410,
+      124,
+      572,
+      226
+    ],
+    "size": [
+      162,
+      102
+    ],
+    "mode": "sky_cloud",
+    "role": "cloud background prop"
+  },
+  {
+    "name": "cloud_top_left_01",
+    "file": "extracted_game_assets/rocket_launch_refs/sprites/cloud_top_left_01.png",
+    "source": "launch_screen_1.jpg",
+    "source_bbox_xyxy": [
+      0,
+      220,
+      174,
+      328
+    ],
+    "size": [
+      171,
+      106
+    ],
+    "mode": "sky_cloud",
+    "role": "partial cloud background prop"
+  },
+  {
+    "name": "cloud_mid_right_01",
+    "file": "extracted_game_assets/rocket_launch_refs/sprites/cloud_mid_right_01.png",
+    "source": "launch_screen_1.jpg",
+    "source_bbox_xyxy": [
+      490,
+      527,
+      572,
+      609
+    ],
+    "size": [
+      82,
+      76
+    ],
+    "mode": "sky_cloud",
+    "role": "partial cloud background prop"
+  },
+  {
+    "name": "cloud_top_02",
+    "file": "extracted_game_assets/rocket_launch_refs/sprites/cloud_top_02.png",
+    "source": "launch_screen_2.jpg",
+    "source_bbox_xyxy": [
+      366,
+      125,
+      501,
+      174
+    ],
+    "size": [
+      131,
+      49
+    ],
+    "mode": "sky_cloud",
+    "role": "cloud background prop"
+  },
+  {
+    "name": "cloud_left_02",
+    "file": "extracted_game_assets/rocket_launch_refs/sprites/cloud_left_02.png",
+    "source": "launch_screen_2.jpg",
+    "source_bbox_xyxy": [
+      47,
+      241,
+      219,
+      323
+    ],
+    "size": [
+      168,
+      67
+    ],
+    "mode": "sky_cloud",
+    "role": "cloud background prop"
+  },
+  {
+    "name": "cloud_mid_02",
+    "file": "extracted_game_assets/rocket_launch_refs/sprites/cloud_mid_02.png",
+    "source": "launch_screen_2.jpg",
+    "source_bbox_xyxy": [
+      407,
+      543,
+      543,
+      607
+    ],
+    "size": [
+      134,
+      55
+    ],
+    "mode": "sky_cloud",
+    "role": "cloud background prop"
+  },
+  {
+    "name": "cloud_low_02",
+    "file": "extracted_game_assets/rocket_launch_refs/sprites/cloud_low_02.png",
+    "source": "launch_screen_2.jpg",
+    "source_bbox_xyxy": [
+      76,
+      671,
+      183,
+      722
+    ],
+    "size": [
+      100,
+      42
+    ],
+    "mode": "sky_cloud",
+    "role": "cloud background prop"
+  },
+  {
+    "name": "ui_button_launch_enabled",
+    "file": "extracted_game_assets/rocket_launch_refs/sprites/ui_button_launch_enabled.png",
+    "source": "launch_screen_1.jpg",
+    "source_bbox_xyxy": [
+      39,
+      905,
+      218,
+      1012
+    ],
+    "size": [
+      179,
+      107
+    ],
+    "mode": "rect",
+    "role": "reference UI button, contains baked text"
+  },
+  {
+    "name": "ui_power_bar_full",
+    "file": "extracted_game_assets/rocket_launch_refs/sprites/ui_power_bar_full.png",
+    "source": "launch_screen_1.jpg",
+    "source_bbox_xyxy": [
+      237,
+      946,
+      532,
+      1010
+    ],
+    "size": [
+      295,
+      64
+    ],
+    "mode": "rect",
+    "role": "reference power bar, contains baked text/value"
+  },
+  {
+    "name": "ui_energy_bar_top",
+    "file": "extracted_game_assets/rocket_launch_refs/sprites/ui_energy_bar_top.png",
+    "source": "launch_screen_2.jpg",
+    "source_bbox_xyxy": [
+      407,
+      63,
+      558,
+      89
+    ],
+    "size": [
+      151,
+      26
+    ],
+    "mode": "rect",
+    "role": "energy bar reference"
+  },
+  {
+    "name": "ui_button_boost",
+    "file": "extracted_game_assets/rocket_launch_refs/sprites/ui_button_boost.png",
+    "source": "launch_screen_2.jpg",
+    "source_bbox_xyxy": [
+      433,
+      772,
+      559,
+      902
+    ],
+    "size": [
+      126,
+      130
+    ],
+    "mode": "rect",
+    "role": "reference boost button, contains baked text"
+  },
+  {
+    "name": "background_sky_clean_01",
+    "file": "extracted_game_assets/rocket_launch_refs/sprites/background_sky_clean_01.png",
+    "source": "launch_screen_1.jpg",
+    "source_bbox_xyxy": [
+      0,
+      111,
+      572,
+      891
+    ],
+    "size": [
+      572,
+      780
+    ],
+    "mode": "rect",
+    "role": "sky background reference strip with clouds and baked gameplay objects"
+  }
+]
